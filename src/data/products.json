@@ -1,0 +1,4 @@
+[
+  {"id":"placeholder-lcd-55","type":"videowall","name":"LCD Videowall 55 inci (placeholder)","moduleWidthMm":1210,"moduleHeightMm":681,"bezelMm":3.5,"moduleResolution":{"w":1920,"h":1080},"weightKg":18,"powerW":220},
+  {"id":"placeholder-led-500","type":"videotron","name":"LED Cabinet 500 x 500 mm (placeholder)","moduleWidthMm":500,"moduleHeightMm":500,"pixelPitchMm":2.5,"moduleResolution":{"w":200,"h":200},"weightKg":7.5,"powerW":350}
+]
