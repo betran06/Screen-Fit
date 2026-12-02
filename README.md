@@ -24,7 +24,7 @@ Hasil hanya gambaran kasar. Akurasi bergantung pada sudut foto dan ukuran refere
 - Foto diperkecil agar sisi terpanjang maksimum 2000 px untuk menjaga performa ponsel.
 - Titik disimpan dalam urutan kiri atas, kanan atas, kanan bawah, kiri bawah; segi empat cekung, kolinear, atau salah urut ditolak.
 - `src/data/products.json` memuat nilai placeholder untuk LCD 55 inci dan LED cabinet 500 × 500 mm. Ganti seluruh spesifikasi dengan data produk asli sebelum digunakan.
-- State editor dan satu placement aktif disimpan di memori browser; penyimpanan persisten, auth, dan export belum diterapkan.
+- Di mode lokal, proyek disimpan di localStorage; dengan Supabase terkonfigurasi, aplikasi memakai Auth, database, dan Storage. Ikuti panduan konfigurasi sebelum menyalakan backend.
 - Jarak pandang adalah estimasi berbasis pixel pitch: minimum 1× pitch dan nyaman 2,5–4× pitch; koefisien ada di `src/lib/specs/common.ts`.
 
 ## Fase 3: akun dan penyimpanan
@@ -37,3 +37,5 @@ Tanpa konfigurasi Supabase, proyek disimpan di localStorage browser. PDF dibuka 
 
 - Untuk menghindari dependensi tambahan saat registry npm tidak tersedia, ekspor PDF memakai dialog print bawaan browser dan PWA memakai service worker native.
 - Foto proyek disimpan sebagai data URL di localStorage pada mode lokal; gunakan Supabase Storage untuk sinkronisasi akun.
+
+Panduan konfigurasi backend tersedia di [doct/konfigurasi-supabase.md](doct/konfigurasi-supabase.md).

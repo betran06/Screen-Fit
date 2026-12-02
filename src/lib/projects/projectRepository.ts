@@ -47,11 +47,14 @@ export const projectRepository = {
     if (!isSupabaseConfigured) { saveLocal(localProjects().filter((project) => project.id !== id)); return }
     const project = await this.get(id)
     await supabase.delete(`/rest/v1/projects?id=eq.${encodeURIComponent(id)}`)
-    if (project?.photoPath) await supabase.removePhoto(project.photoPath)
+    if (project?.photoPath) {
+      const remaining = await this.list()
+      if (!remaining.some((item) => item.photoPath === project.photoPath)) await supabase.removePhoto(project.photoPath)
+    }
   },
   async duplicate(id: string): Promise<Project> {
     const project = await this.get(id)
     if (!project) throw new Error('Proyek tidak ditemukan atau tidak dapat diakses.')
-    return this.save({ ...project, id: crypto.randomUUID(), name: `${project.name} (salinan)`, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(), photoPath: undefined })
+    return this.save({ ...project, id: crypto.randomUUID(), name: `${project.name} (salinan)`, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() })
   },
 }

@@ -71,6 +71,6 @@ create policy "Users delete own project photos" on storage.objects for delete to
 -- Example: update public.profiles set role = 'admin' where id = '<auth-user-uuid>';
 insert into public.products (id, type, name, module_width_mm, module_height_mm, bezel_mm, pixel_pitch_mm, module_resolution, weight_kg, power_w)
 values
-(''placeholder-lcd-55'', ''videowall'', ''LCD Videowall 55 inci (placeholder)'', 1210, 681, 3.5, null, ''{"w":1920,"h":1080}''::jsonb, 18, 220),
-(''placeholder-led-500'', ''videotron'', ''LED Cabinet 500 x 500 mm (placeholder)'', 500, 500, null, 2.5, ''{"w":200,"h":200}''::jsonb, 7.5, 350)
+('placeholder-lcd-55', 'videowall', 'LCD Videowall 55 inci (placeholder)', 1210, 681, 3.5, null, '{"w":1920,"h":1080}'::jsonb, 18, 220),
+('placeholder-led-500', 'videotron', 'LED Cabinet 500 x 500 mm (placeholder)', 500, 500, null, 2.5, '{"w":200,"h":200}'::jsonb, 7.5, 350)
 on conflict (id) do nothing;

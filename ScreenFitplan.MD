@@ -281,7 +281,7 @@ Agent hanya menyiapkan **template** `src/data/products.json` berisi 2 produk con
 
 **Definition of Done:**
 - [ ] PNG dan PDF terunduh dan terbaca dengan benar, termasuk di ponsel.
-- [ ] Project tersimpan dan bisa dibuka kembali dengan hasil yang sama.
+- [x] Project tersimpan di localStorage dan bisa dibuka kembali dengan hasil yang sama (unit test repository).
 - [ ] RLS teruji: user A tidak bisa membaca project user B.
 - [ ] Aplikasi bisa di-install sebagai PWA (manifest, ikon, dan service worker native; perlu verifikasi instalasi di browser/perangkat).
 

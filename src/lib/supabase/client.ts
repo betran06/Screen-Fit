@@ -1,9 +1,9 @@
 export interface AuthUser { id: string; email: string }
 export interface AuthSession { access_token: string; refresh_token: string; expires_at?: number; user: AuthUser }
 const baseUrl = import.meta.env.VITE_SUPABASE_URL?.replace(/\/$/, '') ?? ''
-const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY ?? ''
+const apiKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ?? import.meta.env.VITE_SUPABASE_ANON_KEY ?? ''
 const SESSION_KEY = 'screenfit-auth-session'
-export const isSupabaseConfigured = Boolean(baseUrl && anonKey)
+export const isSupabaseConfigured = Boolean(baseUrl && apiKey)
 function loadSession(): AuthSession | null { try { const value = localStorage.getItem(SESSION_KEY); return value ? JSON.parse(value) as AuthSession : null } catch { return null } }
 let currentSession = typeof localStorage === 'undefined' ? null : loadSession()
 function saveSession(session: AuthSession | null): void {
@@ -11,11 +11,20 @@ function saveSession(session: AuthSession | null): void {
   if (typeof localStorage !== 'undefined') { if (session) localStorage.setItem(SESSION_KEY, JSON.stringify(session)); else localStorage.removeItem(SESSION_KEY) }
 }
 async function request<T>(path: string, init: RequestInit = {}, useUserToken = true): Promise<T> {
-  if (!isSupabaseConfigured) throw new Error('Supabase belum dikonfigurasi. Isi VITE_SUPABASE_URL dan VITE_SUPABASE_ANON_KEY.')
-  const response = await fetch(`${baseUrl}${path}`, { ...init, headers: { apikey: anonKey, Authorization: `Bearer ${useUserToken ? currentSession?.access_token ?? anonKey : anonKey}`, ...(init.body instanceof FormData ? {} : { 'Content-Type': 'application/json' }), ...init.headers } })
+  if (!isSupabaseConfigured) throw new Error('Supabase belum dikonfigurasi. Isi VITE_SUPABASE_URL dan VITE_SUPABASE_PUBLISHABLE_KEY.')
+  if (useUserToken && !currentSession?.access_token) throw new Error('Sesi pengguna tidak tersedia. Silakan masuk kembali sebelum mengakses data.')
+  const headers = new Headers(init.headers)
+  headers.set('apikey', apiKey)
+  headers.delete('Authorization')
+  if (!(init.body instanceof FormData) && !headers.has('Content-Type')) headers.set('Content-Type', 'application/json')
+  if (useUserToken && currentSession?.access_token) headers.set('Authorization', `Bearer ${currentSession.access_token}`)
+  const response = await fetch(`${baseUrl}${path}`, { ...init, headers })
   if (!response.ok) {
-    const body = await response.json().catch(() => null) as { msg?: string; message?: string; error_description?: string } | null
-    throw new Error(body?.msg ?? body?.message ?? body?.error_description ?? `Permintaan Supabase gagal (${response.status}).`)
+    const body = await response.json().catch(() => null) as { msg?: string; message?: string; error_description?: string; code?: string | number; error_code?: string; hint?: string } | null
+    if (body?.error_code === 'user_not_found' || body?.code === 'user_not_found') saveSession(null)
+    const message = body?.msg ?? body?.message ?? body?.error_description ?? `Permintaan Supabase gagal (${response.status}).`
+    const diagnostic = [body?.code ?? body?.error_code, body?.hint].filter(Boolean).join(': ')
+    throw new Error(diagnostic ? `${message} (${diagnostic})` : message)
   }
   if (response.status === 204) return undefined as T
   return await response.json() as T
