@@ -1,14 +1,16 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import productsData from '@/data/products.json'
+import { productRepository } from '@/lib/products/productRepository'
 import { calculateVideotronSpecs } from '@/lib/specs/videotron'
 import { calculateVideowallSpecs } from '@/lib/specs/videowall'
 import { useEditorStore } from '@/store/editorStore'
 import type { Product } from '@/types/product'
 
-const products = productsData as Product[]
 const numberFormat = new Intl.NumberFormat('id-ID', { maximumFractionDigits: 2 })
 
 export function SpecPanel() {
+  const [products, setProducts] = useState<Product[]>([])
+  useEffect(() => { void productRepository.list().then(setProducts) }, [])
   const { selectedProductId, placements, wallSizeCm, selectProduct, setConfiguration } = useEditorStore()
   const selectedProduct = products.find((product) => product.id === selectedProductId)
   const placement = placements[0]

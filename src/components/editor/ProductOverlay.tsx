@@ -1,14 +1,14 @@
-import { useEffect, useMemo, type PointerEvent } from 'react'
+import { useEffect, useMemo, useState, type PointerEvent } from 'react'
 import { applyHomography, computeHomography, invertHomography } from '@/lib/geometry/homography'
 import { clampPlacementToWall, createWallCorners } from '@/lib/geometry/scale'
 import { useEditorStore } from '@/store/editorStore'
-import productsData from '@/data/products.json'
+import { productRepository } from '@/lib/products/productRepository'
 import type { Point } from '@/types/project'
 import type { Product } from '@/types/product'
 
-const products = productsData as Product[]
-
 export function ProductOverlay() {
+  const [products, setProducts] = useState<Product[]>([])
+  useEffect(() => { void productRepository.list().then(setProducts) }, [])
   const { photoUrl, photoSize, wallCorners, wallSizeCm, placements, setPlacementPosition } = useEditorStore()
   const placement = placements[0]
   const product = products.find((item) => item.id === placement?.productId)

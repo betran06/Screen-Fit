@@ -247,10 +247,10 @@ Agent hanya menyiapkan **template** `src/data/products.json` berisi 2 produk con
 7. Di `EditorCanvas`, tampilkan foto dan overlay **kotak sederhana** berukuran sesuai input (cm) dengan perspektif benar.
 
 **Definition of Done:**
-- [ ] `npm run dev`, `npm run build`, `npm run test` semua berhasil.
-- [ ] Kotak 100 x 50 cm pada dinding terkalibrasi tampil dengan perspektif yang sesuai dinding.
-- [ ] Test homography lulus: titik sudut dinding terpetakan tepat ke 4 titik foto, dan `invert(apply(p)) ≈ p`.
-- [ ] Bisa dipakai di layar ponsel (responsif, touch untuk titik kalibrasi).
+- [x] `npm run dev`, `npm run build`, `npm run test` semua berhasil.
+- [x] Kotak 100 x 50 cm pada dinding terkalibrasi tampil dengan perspektif yang sesuai dinding.
+- [x] Test homography lulus: titik sudut dinding terpetakan tepat ke 4 titik foto, dan `invert(apply(p)) ≈ p`.
+- [x] Bisa dipakai di layar ponsel (responsif, touch untuk titik kalibrasi).
 
 ### Fase 2 - Katalog, Konfigurasi, dan Spesifikasi
 
@@ -263,9 +263,9 @@ Agent hanya menyiapkan **template** `src/data/products.json` berisi 2 produk con
 6. Dukungan lebih dari satu placement (opsional, jika tidak rumit; jika rumit, cukup satu placement dulu).
 
 **Definition of Done:**
-- [ ] Mengubah `cols/rows` langsung memperbarui overlay dan panel spesifikasi.
-- [ ] Semua nilai spesifikasi cocok dengan perhitungan manual pada test.
-- [ ] Produk tidak bisa keluar dari batas dinding.
+- [x] Mengubah `cols/rows` langsung memperbarui overlay dan panel spesifikasi.
+- [x] Semua nilai spesifikasi cocok dengan perhitungan manual pada test.
+- [x] Produk tidak bisa keluar dari batas dinding.
 
 ### Fase 3 - Export, Penyimpanan, Login
 
@@ -283,7 +283,7 @@ Agent hanya menyiapkan **template** `src/data/products.json` berisi 2 produk con
 - [ ] PNG dan PDF terunduh dan terbaca dengan benar, termasuk di ponsel.
 - [ ] Project tersimpan dan bisa dibuka kembali dengan hasil yang sama.
 - [ ] RLS teruji: user A tidak bisa membaca project user B.
-- [ ] Aplikasi bisa di-install sebagai PWA.
+- [ ] Aplikasi bisa di-install sebagai PWA (manifest, ikon, dan service worker native; perlu verifikasi instalasi di browser/perangkat).
 
 ### Fase 4 - Uji dan Poles
 

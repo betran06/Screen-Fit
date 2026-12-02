@@ -26,3 +26,14 @@ Hasil hanya gambaran kasar. Akurasi bergantung pada sudut foto dan ukuran refere
 - `src/data/products.json` memuat nilai placeholder untuk LCD 55 inci dan LED cabinet 500 × 500 mm. Ganti seluruh spesifikasi dengan data produk asli sebelum digunakan.
 - State editor dan satu placement aktif disimpan di memori browser; penyimpanan persisten, auth, dan export belum diterapkan.
 - Jarak pandang adalah estimasi berbasis pixel pitch: minimum 1× pitch dan nyaman 2,5–4× pitch; koefisien ada di `src/lib/specs/common.ts`.
+
+## Fase 3: akun dan penyimpanan
+
+Isi `VITE_SUPABASE_URL` dan `VITE_SUPABASE_ANON_KEY` dari project Supabase, lalu jalankan migrasi `supabase/migrations/202612020001_initial_schema.sql`. Buat akun melalui halaman login. Untuk memberi akses admin, ubah `profiles.role` menjadi `admin` melalui SQL Editor Supabase; jangan berikan hak tersebut dari client.
+
+Tanpa konfigurasi Supabase, proyek disimpan di localStorage browser. PDF dibuka sebagai halaman siap-cetak, lalu pilih opsi Simpan sebagai PDF dari dialog cetak. PWA memakai manifest dan service worker ringan tanpa plugin build tambahan. Verifikasi isolasi RLS dua user memerlukan project Supabase aktif.
+
+## Keputusan desain (Fase 3)
+
+- Untuk menghindari dependensi tambahan saat registry npm tidak tersedia, ekspor PDF memakai dialog print bawaan browser dan PWA memakai service worker native.
+- Foto proyek disimpan sebagai data URL di localStorage pada mode lokal; gunakan Supabase Storage untuk sinkronisasi akun.
